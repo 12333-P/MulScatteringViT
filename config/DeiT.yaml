@@ -1,0 +1,54 @@
+# file: config.yaml
+# ========================= 全局配置说明 =========================
+# 该配置文件适配散射变换+ViT的频谱图分类任务
+# 核心分为4个模块：数据配置、模型配置、训练配置、日志配置
+# 所有路径支持相对/绝对路径，参数值根据实际硬件/任务调整
+
+# ========================= 数据相关配置 =========================
+data:
+  # 数据根目录
+  root_dir: "/root/autodl-tmp/data/DroneRFb-Spectra/Data"
+  # 验证集比例
+  val_ratio: 0.15
+  # 测试集比例
+  test_ratio: 0.15
+  # 数据加载线程数
+  num_workers: 8
+  # 稍微降低一点，避免 dataloader 占用过多内存
+  mean: [0.5]
+  std: [0.5]
+
+# ========================= 模型相关配置 =========================
+model:
+  type: "DeiT" # 指定模型结构类型，对应 model_factory.py 中的注册名
+  # 模型的具体参数
+  backend:
+    pretrained: False
+    sub_type: "deit_small_patch16_224"
+
+# ========================= 训练相关配置 =========================
+training:
+  img_shape: [512, 512] # 原始输入图像尺寸
+  epochs: 50
+  batch_size: 32 # 真实 Batch Size，设小以防 OOM
+  accumulation_steps: 2 # 梯度累积步数。有效 Batch Size = 4 * 8 = 32
+  optimizer: "AdamW"
+  learning_rate: 0.0001
+  weight_decay: 0.00001
+  lr_scheduler: "plateau"
+  seed: 42
+  num_classes: 24
+  in_channels: 1
+  mixed_precision: True
+  gradient_clip: 1.0
+
+# ========================= 日志相关配置 =========================
+logging:
+  log_dir: "/root/tf-logs"
+  checkpoint_dir: "./checkpoints"
+  log_freq: 10
+  eval_freq: 1
+  save_freq: 10
+  use_tensorboard: True
+
+# resume: "/root/checkpoints/20251220_164913/best_model.pth"

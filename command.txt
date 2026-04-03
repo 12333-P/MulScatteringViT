@@ -1,0 +1,30 @@
+1.训练
+打开终端，激活你的虚拟环境，执行：
+正常开始训练：
+python /root/autodl-tmp/design_experiment_0118/train.py --config /root/autodl-tmp/design_experiment_0118/config/resnet50.yaml
+从之前的断点恢复训练：
+python train.py --config config.yaml --resume ./checkpoints/20251220_1500/checkpoint_epo
+
+2.打开tensorboard保存好的文件
+打开终端或命令行，Windows: 按 Win + R
+ 激活环境（可选）
+如果你是在特定的虚拟环境中安装的 TensorFlow/TensorBoard，请先激活它：
+conda activate your_env_name  # 如果使用 Anaconda
+运行 TensorBoard 命令
+在命令行中输入以下命令，将 --logdir 后的路径替换为你存放文件的文件夹路径：
+tensorboard --logdir="C:\你的\文件\路径"
+指向的是文件夹，而不是具体的文件名。
+在浏览器中查看
+执行命令后，命令行会输出一行字，通常是： TensorBoard 2.x.x at http://localhost:6006/ (Press CTRL+C to quit)
+打开你的浏览器（推荐 Chrome 或 Edge）。
+在地址栏输入 http://localhost:6006/ 并回车。
+你就能看到之前保存的可视化图表了。
+
+3.测试
+python /root/autodl-tmp/design_experiment_0118/test.py \
+  --config /root/autodl-tmp/design_experiment_0118/config/resnet50.yaml \
+  --checkpoint /root/checkpoints/20260121_204514_resnet50/best_model.pth \
+  --output_root /root/tf-logs/20260121_204514_resnet50
+4.
+unzip /root/autodl-tmp/STFT_GRAPH_None.zip -d /root/autodl-tmp/data/DroneRFa_None
+tar -xvf /root/autodl-tmp/DroneRFa_STFT_-20dB.tar -C /root/autodl-tmp/data

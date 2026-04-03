@@ -1,0 +1,9 @@
+/.claude
+/.omc
+/.vscode
+/dft_stft.py
+/sample_dataset.py
+/show_tensorboard.py
+/__pycache__
+/数学基础.md
+/笔记.md
