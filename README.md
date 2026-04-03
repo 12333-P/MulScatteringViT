@@ -218,12 +218,3 @@ dataloaders = load_data(
     target_size=tuple(config["training"]['img_shape'])
 )
 ```
-
-## 📊 Performance Benchmarks
-
-### Model Efficiency Comparison
-| Model | Params (M) | FLOPs (G) | Latency (ms) | Accuracy (%) |
-|-------|------------|-----------|--------------|--------------|
-| ResNet50 | 25.6 | 4.1 | 2.3 | 94.2 |
-| ViT-Tiny | 5.8 | 1.2 | 1.8 | 92.7 |
-| Scattering-ViT | 7.2 | 1.8 | 2.1 | 95.8 |
