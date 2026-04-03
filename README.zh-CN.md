@@ -16,7 +16,7 @@
 ## 📁 项目结构
 
 ```
-design_experiment_0118/
+MulScatteringViT/
 ├── models/                    # 模型架构
 │   ├── base_models.py        # 散射网络实现
 │   ├── top_models.py         # ViT、ResNet等分类器

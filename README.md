@@ -16,7 +16,7 @@ This project implements a state-of-the-art deep learning framework for **Radio F
 ## 📁 Project Structure
 
 ```
-design_experiment_0118/
+MulScatteringViT/
 ├── models/                    # Model architectures
 │   ├── base_models.py        # Scattering network implementations
 │   ├── top_models.py         # ViT, ResNet, and other classifiers
